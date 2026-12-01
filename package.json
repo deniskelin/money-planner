@@ -1,0 +1,15 @@
+{
+  "name": "money-planner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch server.ts",
+    "start": "bun server.ts",
+    "test": "bun test",
+    "ui-check": "bun scripts/ui-check.js"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4"
+  }
+}

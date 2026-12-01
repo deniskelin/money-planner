@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f6f8" />
+  <title>Деньги — планировщик</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <div class="label">Свободные деньги</div>
+          <div class="total" id="total">—</div>
+        </div>
+        <div style="text-align:right">
+          <div class="sub" id="todayInfo">—</div>
+          <div class="sub" id="cardsInfo">—</div>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-panel="calendar" class="active">Календарь</button>
+        <button data-panel="forecast">Прогноз</button>
+        <button data-panel="cards">Кредитки</button>
+        <button data-panel="settings">Настройки</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="panel active" id="panel-calendar">
+        <div class="card">
+          <div class="cal-head">
+            <button class="icon-btn" id="prevMonth" aria-label="Предыдущий месяц">‹</button>
+            <div class="cal-title" id="calTitle">—</div>
+            <button class="icon-btn" id="nextMonth" aria-label="Следующий месяц">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title" id="dayTitle">Выберите день</div>
+            <button class="btn" id="addForDay" style="padding:7px 12px;font-size:13px">+ Операция</button>
+          </div>
+          <div id="dayOps"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-forecast">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Прогноз остатка</div>
+            <div class="seg" id="horizon">
+              <button data-h="30">30 дней</button>
+              <button data-h="90" class="active">90</button>
+              <button data-h="180">180</button>
+            </div>
+          </div>
+          <div class="chart-wrap"><svg class="chart" id="chart" viewBox="0 0 600 190" preserveAspectRatio="none"></svg></div>
+          <div class="chart-legend">
+            <span>— остаток на счетах</span>
+            <span style="color:#8b5cf6">— долг по кредиткам</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpis">
+            <div class="kpi"><div class="k">Сейчас</div><div class="v" id="kpiNow">—</div></div>
+            <div class="kpi"><div class="k">Минимум</div><div class="v" id="kpiMin">—</div><div class="k" id="kpiMinDate"></div></div>
+            <div class="kpi"><div class="k">Долг карт</div><div class="v" id="kpiDebt">—</div></div>
+          </div>
+          <div id="warnings"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">Ближайшие платежи</div><div class="card-sub" id="upcomingSum"></div></div>
+          <div id="upcoming"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-cards">
+        <div id="cardsList"></div>
+        <button class="btn block ghost" id="addCard">+ Добавить кредитку</button>
+
+        <div class="section-title">Счета (деньги)</div>
+        <div class="card" id="accountsCard"></div>
+        <button class="btn block ghost" id="addAccount">+ Добавить счёт</button>
+      </section>
+
+      <section class="panel" id="panel-settings">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:8px">Данные</div>
+          <div class="card-sub" id="storageNote" style="margin-bottom:12px">Где хранятся данные — уточняется…</div>
+          <div class="actions" style="margin-top:0">
+            <button class="btn" id="exportBtn">Скачать копию</button>
+            <button class="btn ghost" id="importBtn">Загрузить копию</button>
+          </div>
+          <div class="actions">
+            <button class="btn danger" id="resetBtn">Очистить всё</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:6px">Как это работает</div>
+          <div class="card-sub">
+            Планируйте только крупные движения: зарплату, еду на месяц, погашения и снятия по кредиткам.
+            Остаток на каждый день считается сам — от текущих балансов счетов и всех запланированных операций.<br /><br />
+            Регулярные платежи задаются правилом (например, «каждое 10-е числа») и попадают в прогноз автоматически.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button class="fab" id="fab" aria-label="Добавить операцию">+</button>
+
+  <div class="sheet-backdrop" id="backdrop">
+    <div class="sheet" id="sheet"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

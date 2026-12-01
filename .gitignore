@@ -1,0 +1,6 @@
+data/
+node_modules/
+.telegram/
+.env
+*.log
+scripts/.ui-check-*
