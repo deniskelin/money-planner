@@ -7,7 +7,9 @@
     "dev": "bun --watch server.ts",
     "start": "bun server.ts",
     "test": "bun test",
-    "ui-check": "bun scripts/ui-check.js"
+    "ui-check": "bun scripts/ui-check.js",
+    "ui-check:local": "bun scripts/ui-check.js --local",
+    "build:pages": "bun scripts/build-pages.js"
   },
   "devDependencies": {
     "happy-dom": "^21.0.4"
